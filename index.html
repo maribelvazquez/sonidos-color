@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: El Espectro del Sonido y tu Bienestar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #051923;
+            color: #E0FBFC;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .card {
+            background-color: #003554;
+            border: 1px solid #0582CA;
+        }
+        .text-accent {
+            color: #00A6FB;
+        }
+        .bg-accent {
+            background-color: #00A6FB;
+        }
+        .border-accent {
+            border-color: #00A6FB;
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: #00A6FB;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-2">El Espectro del Sonido</h1>
+            <p class="text-lg md:text-xl text-accent">Cómo los ruidos de color pueden transformar tu bienestar</p>
+        </header>
+
+        <main>
+            <section id="intro" class="mb-16">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-3xl font-bold text-white mb-4">¿Has escuchado el color del sonido?</h2>
+                    <p class="text-base md:text-lg text-gray-300">
+                        Más allá del silencio y el ruido cotidiano, existe un espectro de sonidos definidos por "colores". Cada color representa una distribución única de frecuencias que puede influir en tu cerebro y cuerpo, ayudándote a dormir mejor, concentrarte más y sentirte más tranquilo. Esta infografía explora este fascinante mundo.
+                    </p>
+                </div>
+            </section>
+
+            <section id="spectrum" class="mb-16">
+                <h2 class="text-3xl font-bold text-white text-center mb-8">Conoce el Espectro Acústico</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <div class="card rounded-lg shadow-lg p-6 text-center flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Ruido Blanco 🌫️</h3>
+                            <p class="text-gray-300 mb-4">Un sonido estático y constante, como un ventilador. Cubre todas las frecuencias por igual, ideal para enmascarar ruidos molestos.</p>
+                        </div>
+                        <div class="chart-container h-48">
+                            <canvas id="whiteNoiseChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card rounded-lg shadow-lg p-6 text-center flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Ruido Rosa 🌧️</h3>
+                            <p class="text-gray-300 mb-4">Más profundo que el blanco, similar a una lluvia suave. Reduce las frecuencias altas, resultando más equilibrado y natural.</p>
+                        </div>
+                        <div class="chart-container h-48">
+                            <canvas id="pinkNoiseChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card rounded-lg shadow-lg p-6 text-center flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Ruido Marrón 🌩️</h3>
+                            <p class="text-gray-300 mb-4">El más grave de los tres, como un trueno lejano. Enfatiza las frecuencias bajas, promoviendo una relajación profunda.</p>
+                        </div>
+                        <div class="chart-container h-48">
+                            <canvas id="brownNoiseChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card rounded-lg shadow-lg p-6 text-center flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Ruido Verde 🌳</h3>
+                            <p class="text-gray-300 mb-4">Considerado el sonido de fondo de la naturaleza. Se centra en frecuencias medias, evocando una sensación de calma y tranquilidad.</p>
+                        </div>
+                         <div class="chart-container h-48">
+                            <canvas id="greenNoiseChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="benefits" class="mb-16">
+                <h2 class="text-3xl font-bold text-white text-center mb-8">Los Beneficios Clave para tu Mente y Cuerpo</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <div class="card rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-white mb-4 text-center">😴 Mejora del Sueño</h3>
+                        <p class="text-center text-gray-300 mb-6">El ruido blanco puede ser un gran aliado para dormir. Al enmascarar sonidos disruptivos, ayuda a conciliar el sueño más rápido y a mantener un descanso profundo.</p>
+                        <div class="text-center mb-6">
+                            <p class="text-6xl font-black text-accent">38%</p>
+                            <p class="text-gray-300">Reducción máxima en el tiempo para conciliar el sueño.</p>
+                        </div>
+                        <div class="chart-container h-64">
+                            <canvas id="sleepBenefitChart"></canvas>
+                        </div>
+                         <p class="text-center text-gray-400 text-sm mt-4">Gráfico ilustrativo sobre la percepción de ayuda para dormir por tipo de ruido.</p>
+                    </div>
+
+                    <div class="card rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-white mb-4 text-center">🧠 Aumento de la Concentración</h3>
+                        <p class="text-center text-gray-300 mb-6">Especialmente útil para personas con TDAH, los ruidos de color pueden "alimentar" al cerebro con la estimulación que necesita, mejorando el enfoque y bloqueando distracciones.</p>
+                        <div class="chart-container h-80">
+                            <canvas id="concentrationBenefitChart"></canvas>
+                        </div>
+                        <p class="text-center text-gray-400 text-sm mt-4">Comparación de la efectividad percibida para mejorar la concentración.</p>
+                    </div>
+                    
+                    <div class="card rounded-lg shadow-lg p-6 md:col-span-2">
+                        <h3 class="text-2xl font-bold text-white mb-4 text-center">🧘 Reducción de la Ansiedad</h3>
+                        <p class="text-center text-gray-300 mb-8 max-w-2xl mx-auto">Los sonidos relajantes activan la respuesta de "descanso y digestión" del cuerpo, disminuyendo la hiperalerta y las hormonas del estrés como el cortisol.</p>
+                        <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-center">
+                            <div class="border-2 border-accent rounded-lg p-4">
+                                <p class="font-bold text-white">Ruido Relajante</p>
+                                <p class="text-sm text-gray-300">(Rosa, Marrón, Verde)</p>
+                            </div>
+                            <div class="flow-arrow">&#10230;</div>
+                            <div class="border-2 border-accent rounded-lg p-4">
+                                <p class="font-bold text-white">Activa el Sistema Nervioso Parasimpático</p>
+                            </div>
+                            <div class="flow-arrow">&#10230;</div>
+                            <div class="border-2 border-accent rounded-lg p-4">
+                                <p class="font-bold text-white">Reduce el Cortisol</p>
+                                <p class="text-sm text-gray-300">(Hormona del estrés)</p>
+                            </div>
+                             <div class="flow-arrow">&#10230;</div>
+                            <div class="border-2 border-accent rounded-lg p-4">
+                                <p class="font-bold text-white">Induce un Estado de Calma</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="how-to" class="mb-16">
+                 <h2 class="text-3xl font-bold text-white text-center mb-8">Guía Práctica: ¿Cómo Empezar?</h2>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-white mb-4 text-center">Elige tu Sonido Ideal</h3>
+                        <p class="text-center text-gray-300 mb-6">Tu elección depende de tu objetivo. Usa esta guía como punto de partida y experimenta.</p>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-accent pl-4">
+                                <p class="font-bold text-white">Para bloquear ruidos fuertes (tráfico, vecinos):</p>
+                                <p class="text-gray-300">Prueba el <span class="font-bold text-accent">Ruido Blanco</span>.</p>
+                            </div>
+                            <div class="border-l-4 border-accent pl-4">
+                                <p class="font-bold text-white">Para relajarte o dormir profundamente:</p>
+                                <p class="text-gray-300">Prueba el <span class="font-bold text-accent">Ruido Rosa</span> o <span class="font-bold text-accent">Marrón</span>.</p>
+                            </div>
+                             <div class="border-l-4 border-accent pl-4">
+                                <p class="font-bold text-white">Para calmar la mente y reducir el estrés:</p>
+                                <p class="text-gray-300">Prueba el <span class="font-bold text-accent">Ruido Verde</span>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-bold text-white mb-4 text-center">Uso Responsable</h3>
+                        <p class="text-center text-gray-300 mb-6">Para obtener los beneficios sin riesgos, sigue estas recomendaciones.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-accent font-bold text-2xl mr-3">🔊</span>
+                                <div>
+                                    <p class="font-bold text-white">Volumen Moderado</p>
+                                    <p class="text-gray-300">Mantén el volumen bajo, similar al de una ducha suave (50-65 dB). No debe ser molesto.</p>
+                                </div>
+                            </li>
+                             <li class="flex items-start">
+                                <span class="text-accent font-bold text-2xl mr-3">⏱️</span>
+                                <div>
+                                    <p class="font-bold text-white">Duración Limitada</p>
+                                    <p class="text-gray-300">Evita el uso continuo. Usa un temporizador para apagarlo una vez que te duermas o toma descansos durante el trabajo.</p>
+                                </div>
+                            </li>
+                             <li class="flex items-start">
+                                <span class="text-accent font-bold text-2xl mr-3">⚠️</span>
+                                <div>
+                                    <p class="font-bold text-white">Consulta Profesional</p>
+                                    <p class="text-gray-300">Si tienes tinnitus, TDAH o trastornos del sueño, habla con un especialista antes de usar estos sonidos.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                 </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 pt-8 border-t border-gray-700">
+            <p class="text-gray-400">Datos basados en una síntesis de investigaciones sobre psicoacústica. La experiencia individual puede variar.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const wrapLabel = (label, maxWidth) => {
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > maxWidth) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const chartColors = {
+            blue: '#00A6FB',
+            lightBlue: '#0582CA',
+            darkBlue: '#006494',
+            textColor: '#E0FBFC',
+            gridColor: 'rgba(5, 130, 202, 0.2)'
+        };
+
+        const defaultChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    backgroundColor: '#051923',
+                    titleColor: '#FFFFFF',
+                    bodyColor: '#E0FBFC',
+                    borderColor: '#00A6FB',
+                    borderWidth: 1,
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    ticks: { color: chartColors.textColor },
+                    grid: { color: chartColors.gridColor }
+                },
+                x: {
+                    ticks: { color: chartColors.textColor },
+                    grid: { color: chartColors.gridColor }
+                }
+            }
+        };
+
+        const createFrequencyChart = (ctx, label, data, color) => {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Bajas', 'Medias', 'Altas'],
+                    datasets: [{
+                        label: label,
+                        data: data,
+                        borderColor: color,
+                        backgroundColor: color + '33',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    scales: {
+                        y: {
+                            ...defaultChartOptions.scales.y,
+                            title: { display: true, text: 'Potencia', color: chartColors.textColor }
+                        },
+                        x: {
+                            ...defaultChartOptions.scales.x,
+                            title: { display: true, text: 'Frecuencias', color: chartColors.textColor }
+                        }
+                    }
+                }
+            });
+        };
+        
+        createFrequencyChart(document.getElementById('whiteNoiseChart').getContext('2d'), 'Ruido Blanco', [10, 10, 10], chartColors.blue);
+        createFrequencyChart(document.getElementById('pinkNoiseChart').getContext('2d'), 'Ruido Rosa', [12, 8, 4], chartColors.blue);
+        createFrequencyChart(document.getElementById('brownNoiseChart').getContext('2d'), 'Ruido Marrón', [14, 6, 2], chartColors.blue);
+        createFrequencyChart(document.getElementById('greenNoiseChart').getContext('2d'), 'Ruido Verde', [6, 12, 6], chartColors.blue);
+
+        new Chart(document.getElementById('sleepBenefitChart').getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Ruido Rosa', 'Ruido Marrón', 'Ruido Blanco'],
+                datasets: [{
+                    label: 'Efectividad para Dormir',
+                    data: [45, 35, 20],
+                    backgroundColor: [chartColors.lightBlue, chartColors.darkBlue, chartColors.blue],
+                    borderColor: '#003554',
+                    borderWidth: 4,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                ...defaultChartOptions,
+                 plugins: {
+                    ...defaultChartOptions.plugins,
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                        labels: {
+                            color: chartColors.textColor
+                        }
+                    }
+                }
+            }
+        });
+
+        const concentrationLabels = ['Bloquear Distracciones', 'Mejorar Enfoque (General)', 'Ayuda con TDAH'];
+        new Chart(document.getElementById('concentrationBenefitChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: concentrationLabels.map(label => wrapLabel(label, 16)),
+                datasets: [
+                    {
+                        label: 'Ruido Blanco',
+                        data: [90, 65, 75],
+                        backgroundColor: chartColors.blue,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Ruido Rosa',
+                        data: [70, 80, 85],
+                        backgroundColor: chartColors.lightBlue,
+                        borderRadius: 4
+                    },
+                     {
+                        label: 'Ruido Marrón',
+                        data: [60, 85, 90],
+                        backgroundColor: chartColors.darkBlue,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                ...defaultChartOptions,
+                scales: {
+                    ...defaultChartOptions.scales,
+                    y: { ...defaultChartOptions.scales.y, suggestedMax: 100, title: { display: true, text: 'Efectividad Percibida (%)', color: chartColors.textColor } },
+                },
+                 plugins: {
+                    ...defaultChartOptions.plugins,
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                        labels: {
+                            color: chartColors.textColor
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
